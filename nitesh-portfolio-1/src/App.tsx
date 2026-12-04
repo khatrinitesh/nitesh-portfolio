@@ -1,33 +1,39 @@
-import { About } from "./components/About";
-import BackToTop from "./components/BackToTop";
-import { Contact } from "./components/Contact";
-import { Experience } from "./components/Experience";
-import { ExportPDF } from "./components/ExportPDF";
-import Footer from "./components/Footer";
-import Hero from "./components/Hero";
-import { Navbar } from "./components/Navar";
-import PortfolioGallery from "./components/PortfolioGallery";
-import { Skills } from "./components/Skills";
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
-function App() {
+import { AboutSection } from './components/AboutSection';
+import { ContactSection } from './components/ContactSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { BackToTop, Footer } from './components/Footer';
+import { HeroSection } from './components/HeroSection';
+import { Navbar } from './components/Navbar';
+import { ProjectsSection } from './components/ProjectsSection';
+import { ResumeSection } from './components/ResumeSection';
+import { SkillsSection } from './components/SkillsSection';
+import { ThreeBackground } from './components/ThreeBackground';
+
+export default function App() {
   return (
-    <>
-      <div className="relative">
+    <div className="relative min-h-dvh bg-[#090b18] text-slate-100">
+      <ThreeBackground />
+
+      <div className="relative z-10">
         <Navbar />
-        <main className="min-h-dvh">
-          <Hero />
-          <About />
-          <Skills />
-          <Experience />
-          <PortfolioGallery />
-          <Contact />
-          <ExportPDF />
-          <Footer />
+        <main>
+          <HeroSection />
+          <AboutSection />
+          <SkillsSection />
+          <ExperienceSection />
+          <ProjectsSection />
+          <ContactSection />
+          <ResumeSection />
         </main>
+        <Footer />
       </div>
+
       <BackToTop />
-    </>
+    </div>
   );
 }
-
-export default App;
